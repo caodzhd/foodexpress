@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodExpress</title>
+
+    <!-- LINK CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            FoodExpress
+        </div>
+
+        <nav>
+
+            <a href="index.html">Trang chủ</a>
+
+            <a href="#">Món ăn</a>
+
+            <a href="#">Khuyến mãi</a>
+
+            <a href="cart.html" id="cart-count">
+
+                Giỏ hàng: 0
+
+            </a>
+
+            <span id="user-area"></span>
+
+        </nav>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>Đặt đồ ăn online</h1>
+
+        <p>Giao hàng nhanh chóng - Đồ ăn ngon mỗi ngày</p>
+
+        <button>Đặt ngay</button>
+
+    </section>
+
+    <!-- FOOD LIST -->
+
+    <div class="container">
+
+        <h2 class="title">
+            Món ăn nổi bật
+        </h2>
+
+        <div class="food-list">
+
+            <!-- CARD 1 -->
+
+            <div class="food-card">
+
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="">
+
+                <div class="food-content">
+
+                    <h3>Burger bò</h3>
+
+                    <p>
+                        Burger bò phô mai thơm ngon hấp dẫn.
+                    </p>
+
+                    <div class="price">
+                        79.000đ
+                    </div>
+
+                    <button onclick="addToCart('Burger bò')">
+                        Thêm vào giỏ
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="food-card">
+
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591" alt="">
+
+                <div class="food-content">
+
+                    <h3>Pizza hải sản</h3>
+
+                    <p>
+                        Pizza nóng hổi với topping hải sản hấp dẫn.
+                    </p>
+
+                    <div class="price">
+                        149.000đ
+                    </div>
+
+                    <button onclick="addToCart('Pizza hải sản')">
+                        Thêm vào giỏ
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="food-card">
+
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="">
+
+                <div class="food-content">
+
+                    <h3>Salad healthy</h3>
+
+                    <p>
+                        Salad rau củ tươi ngon dành cho người ăn healthy.
+                    </p>
+
+                    <div class="price">
+                        59.000đ
+                    </div>
+
+                    <button onclick="addToCart('Salad healthy')">
+                        Thêm vào giỏ
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 FoodExpress
+        </p>
+
+    </footer>
+
+    <script>
+
+        // KIỂM TRA ĐĂNG NHẬP
+
+        const isLogin =
+            localStorage.getItem("isLogin");
+
+        if (isLogin !== "true") {
+
+            window.location.href =
+                "login.html";
+        }
+
+        // LẤY USER
+
+        const user =
+            localStorage.getItem("username");
+
+        const userArea =
+            document.getElementById("user-area");
+
+        // HIỂN THỊ USER
+
+        userArea.innerHTML = `
+    
+    Xin chào, ${user}
+
+    <button onclick="logout()">
+        Đăng xuất
+    </button>
+    
+    `;
+
+        // LOGOUT
+
+        function logout() {
+
+            localStorage.removeItem("isLogin");
+
+            window.location.href =
+                "login.html";
+        }
+
+        function addToCart(product) {
+
+            let cart =
+                JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.push(product);
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            alert("Đã thêm vào giỏ hàng");
+        }
+
+        const cart =
+            JSON.parse(localStorage.getItem("cart")) || [];
+
+        document.getElementById("cart-count")
+            .innerHTML = `
+    Giỏ hàng: ${cart.length}
+    `;
+
+    </script>
+
+</body>
+
+</html>

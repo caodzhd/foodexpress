@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Giỏ hàng</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="cart-container">
+
+        <div class="cart-box">
+
+            <a href="index.html" class="back-home">
+
+                ← Trở về trang chủ
+
+            </a>
+
+            <h1>Giỏ hàng của bạn</h1>
+
+            <div id="cart-items"></div>
+
+            <button class="clear-cart" onclick="clearCart()">
+
+                Xóa toàn bộ giỏ hàng
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const cart =
+            JSON.parse(localStorage.getItem("cart")) || [];
+
+        const cartItems =
+            document.getElementById("cart-items");
+
+        if (cart.length === 0) {
+
+            cartItems.innerHTML = `
+            
+            <p class="empty-cart">
+                Giỏ hàng đang trống
+            </p>
+            
+            `;
+        }
+
+        else {
+
+            cart.forEach(item => {
+
+                cartItems.innerHTML += `
+                
+                <div class="cart-item">
+                
+                    <h3>${item}</h3>
+
+                </div>
+                
+                `;
+            });
+        }
+
+        function clearCart() {
+
+            localStorage.removeItem("cart");
+
+            location.reload();
+        }
+
+    </script>
+
+</body>
+
+</html>
